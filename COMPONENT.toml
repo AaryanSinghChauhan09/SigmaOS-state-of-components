@@ -8,7 +8,7 @@ description = "Fleet health & parity-gap dashboard — registry status, publish 
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-state-of-components"]
 depends_on = []
 
 [maturity]
