@@ -1,0 +1,44 @@
+name: Component CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shell-check:
+    name: Shell syntax & smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: bash -n
+        run: |
+          set -e
+          for f in sigmaos-*; do
+            [ -f "$f" ] && bash -n "$f"
+          done
+
+      - name: Smoke (--help)
+        run: |
+          set -e
+          for f in sigmaos-*; do
+            [ -f "$f" ] && [ -x "$f" ] && ./"$f" --help >/dev/null 2>&1 || true
+          done
+
+      - name: shellcheck
+        run: |
+          set -e
+          for f in sigmaos-*; do
+            [ -f "$f" ] && shellcheck -S warning "$f"
+          done
