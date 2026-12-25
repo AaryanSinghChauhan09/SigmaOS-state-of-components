@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-state-of-components"
+description = "Fleet health & parity-gap dashboard for the SigmaOS component registry"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-state-of-components"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
@@ -19,9 +19,12 @@ crate-type = ["rlib"]
 [dependencies]
 thiserror = "1.0"
 log = "0.4"
+toml = "0.8"
+serde = { version = "1.0.230", features = ["derive"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4"
+tempfile = "3.27.0"
 
 [features]
 default = []

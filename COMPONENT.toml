@@ -1,10 +1,10 @@
 [component]
 name = "SigmaOS-state-of-components"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-state-of-components component"
+description = "Fleet health & parity-gap dashboard — registry status, publish backlog, drift, actionable planned, dangling consolidations"
 upstream = []
 
 [contract]
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "5 tests green; e2e on live registry verified (4375 components, 10 pending publish, 0 drift)"
+next_milestone = "local-root checkout detection, --gh live fetch, per-family breakdown, CI integration"

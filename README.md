@@ -1,29 +1,60 @@
 # SigmaOS-state-of-components
 
-SigmaOS SigmaOS-state-of-components component
+Fleet health & parity-gap dashboard for SigmaOS — reads a
+`COMPONENTS.toml` registry plus a published-repo list and reports
+exactly what needs doing next: publish backlog, registry drift,
+actionable planned components, archived entries, and dangling
+consolidations.
 
-- **Category:** System Services
-- **Engine:** state-of-components
-- **Tier:** 2
+- **Category:** Utilities
+- **Engine:** state_of
 - **Language:** Rust
-- **Provides:** component
+- **License:** GPL-3.0-or-later
+- **Provides:** `sigmaos-state-of-components`
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## What it reports
+
+- **Status histogram** — counts per registry status
+- **Publish backlog** — implemented components missing from GitHub
+- **Registry drift** — published on GitHub but still marked `planned`
+- **Actionable planned** — planned components with substantive
+  (non-auto-generated) descriptions
+- **Archived/consolidated** — count + entries
+- **Dangling consolidations** — `consolidated_into` targets that are
+  themselves unpublished
+
+Offline-first: no network or `gh` calls. Supply the published list as
+a file.
+
+## Scope note
+
+`SigmaOS-doctor` (published) checks **host** system health (boot,
+display, network, audio, disk). This component checks **fleet**
+registry health — which components exist, which are implemented vs
+published vs consolidated. Different data, different purpose.
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --all -- --check
 ```
 
-## Contract
+## Usage
 
-This component declares its interface in `COMPONENT.toml`:
+```sh
+# Refresh the published list first
+gh repo list AaryanSinghChauhan09 --limit 10000 --json name -q '.[].name' | sort > /tmp/published.txt
 
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+sigmaos_state_of_components report \
+    --registry ~/sigmaos-work/SigmaOS-meta/COMPONENTS.toml \
+    --published /tmp/published.txt
+
+# Machine-readable
+sigmaos_state_of_components report --registry ... --published ... --json | jq .
+```
 
 ## License
 
