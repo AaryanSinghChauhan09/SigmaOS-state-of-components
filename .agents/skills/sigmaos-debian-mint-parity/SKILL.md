@@ -13,33 +13,34 @@ Apply this skill when aligning `SigmaOS-state-of-components` (`CLI Utilities, Co
 - **Linux Mint Benchmark:** Linux Mint clear human-readable diagnostics, `--help`/`--json` consistency, and safe defaults
 - **Contract:** `provides`: `sigmaos-state-of-components` · `depends_on`: none
 
-## 2. Packaging, FHS & Identity Rules
+## 2. Debian-Derived Engineering Practices
+
+- **Debian Policy & `debhelper` sequencing:** keep build/install steps ordered and idempotent — configure → build → check → install → binary — so any stage can be re-run safely (inspired by `dh` sequencer guarantees).
+- **`debian/rules`-style fail-fast:** validate inputs (package names, versions, paths, architectures) before any mutation; reject `..` traversal, absolute-path escapes, and malformed version strings up front.
+- **Maintainer-script safety:** any install/remove/upgrade hook logic must be idempotent, tolerate re-entry, and never leave the system half-configured — model `postinst`/`prerm`/`postrm` failure semantics (`set -e`, explicit `exit 0` on missing state).
+- **`dpkg` field semantics:** honor `Depends`/`Pre-Depends`/`Recommends`/`Suggests`/`Enhances` distinctions and `Provides`/`Replaces`/`Breaks`/`Conflicts`/`Essential` semantics when declaring component relationships in `COMPONENT.toml` `[contract]`.
+- **Epoch & version discipline:** compare versions with epoch:upstream-revision semantics; never treat `1.0-1` and `1.0` as equal; reject non-debian-policy version strings.
+- **`watch`/`uscan` upstream tracking:** record upstream project + version-check URL in the manifest/wiki so point-release parity sweeps are repeatable.
+- **Quilt-style patch hygiene:** keep local changes as minimal, reviewable, revertible patches with clear rationale — never vendor silently diverged upstream code without attribution notes.
+- **`lintian`-class static checks:** run the repo's linter/formatter/clippy-equivalent and treat warnings as release blockers, matching `lintian`'s zero-warning release gate.
+- **Diversion & conffile awareness:** respect admin-edited config files (conffiles, diversions) — tools must merge/prompt rather than clobber local modifications.
+- **Reproducible builds:** honor `SOURCE_DATE_EPOCH`; normalize timestamps, ownership, and file ordering in any generated artifact (debian `reproducible-builds` + `.buildinfo`/diffoscope conventions).
+
+## 3. Packaging, FHS & Identity Rules
 
 - Stream large inputs with bounded memory, decouple `lib.rs` from `main.rs`, and test invalid flags/pipes.
 - Follow Debian Policy / `usrmerge` FHS paths (`/usr/bin`, `/usr/lib`, `/etc/sigmaos`) and support `SOURCE_DATE_EPOCH` for reproducible builds.
 - Use `deb822` `.sources` with `signed-by=` keyrings (never `apt-key`) and pin `trixie` (never floating `stable`).
-- **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md`.
+- **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md` (internal parity docs/skills may reference benchmarks).
 - Keep `COMPONENT.toml` and `tools-sigmaos.sh` synchronized with `SigmaOS/COMPONENTS.toml`.
 
-## 3. Changelog format (Debian `debian/changelog` inspired)
+## 4. Programming Principles → Concrete Checks
 
-SigmaOS components use a Keep-a-Changelog-style `CHANGELOG.md` with rolling (untagged) versions. The [`SigmaOS-changelog`](https://github.com/AaryanSinghChauhan09/SigmaOS-changelog) component renders rolling-release entries as Debian `debian/changelog` for package builds, validated against `dpkg-parsechangelog`:
-
-- Package: lowercase start, `a-z0-9`, `+-` `.` allowed after first char
-- Version: `epoch:upstream-revision`, upstream starts with a digit
-- Distribution: no `\n` `\r` `;`, alphanumeric `+-` `.` tokens
-- Urgency: `low`, `medium`, `high`, `critical`, `emergency`
-- Maintainer: `Name <email>` with `@` in email
-
-## 4. Reproducible builds
-
-Export `SOURCE_DATE_EPOCH` and emit deterministic output so package-verification fixtures reproduce byte-for-byte. Load the `sigmaos-reproducible-builds` skill for the full standard.
-
-## 5. Verification style (autopkgtest / piuparts / sbuild inspired)
-
-- Isolated unit tests: `tests/` + `#[cfg(test)]` modules in `src/` (AAA + FIRST, offline, no network)
-- Install/remove/purge lifecycle: CLI input-validation tests (missing/invalid files, flags, malformed TOML)
-- Clean-room build: release profile `opt-level = 3`, `lto = true`, `codegen-units = 1`
-- Regression watch: run differential tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`
-
-Load the `sigmaos-autopkgtest-verification` skill for the full verification gate.
+- **SRP/Modularity:** one module = one reason to change; split parsing, policy, and I/O into separate units.
+- **Fail-fast:** return typed errors (`thiserror`/`Result`) at boundaries; never swallow errors or `unwrap()` in library paths.
+- **Secure defaults & least privilege:** default-deny, minimal file modes (0600/0640), no world-writable state.
+- **Atomic ops:** write temp-file + fsync + rename for state mutations; no partial writes on crash.
+- **Race-free/deadlock-free:** avoid shared mutable state; document lock ordering where locks are unavoidable.
+- **Defensive programming:** validate all external input; assume malformed data, missing files, and hostile paths.
+- **Reproducibility:** deterministic output for identical input + `SOURCE_DATE_EPOCH`; no wall-clock or hashmap-order leakage.
+- **SemVer discipline:** `COMPONENT.toml` version moves only on contract-visible change; document breaking changes.
