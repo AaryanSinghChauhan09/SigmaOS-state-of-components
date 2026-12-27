@@ -26,7 +26,7 @@ jobs:
         run: |
           set -e
           for f in sigmaos-*; do
-            [ -f "$f" ] && bash -n "$f"
+            if [ -f "$f" ]; then bash -n "$f"; fi
           done
 
       - name: Smoke (--help)
@@ -40,5 +40,5 @@ jobs:
         run: |
           set -e
           for f in sigmaos-*; do
-            [ -f "$f" ] && shellcheck -S warning "$f"
+            if [ -f "$f" ]; then shellcheck -S warning "$f"; fi
           done
