@@ -8,19 +8,19 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-state-of-components
 - **Description:** Fleet health & parity-gap dashboard — registry status, publish backlog, drift, actionable planned, dangling consolidations
-- **Implementation:** Rust — 4 source file(s), ~543 LOC
+- **Implementation:** Rust — 4 source file(s), ~543 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Beta
-- **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** chore: scaffold SigmaOS-state-of-components component (2026-12-25)
-- **Working tree:** 11 uncommitted change(s)
+- **Tests:** no `tests/` dir · **CI workflows:** 2
+- **Last commit:** ci: fix set -e abort when no sigmaos-* scripts exist (bash -n step) (2026-12-27)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-state-of-components.git
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
-- **Provides:** component
+- **Interconnect:** `tools-sigmaos.sh` present
+- **Provides:** sigmaos-state-of-components
 - **Depends on:** —
 
 ## What's next
