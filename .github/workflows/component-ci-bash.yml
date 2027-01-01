@@ -1,4 +1,4 @@
-name: Component CI
+name: Component CI (shell)
 
 on:
   push:
