@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Fleet health & parity-gap dashboard for the SigmaOS component registry
- Fleet health & parity-gap dashboard for the SigmaOS component registry
+ SigmaOS component: Fleet health & parity-gap dashboard for the SigmaOS component registry
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
