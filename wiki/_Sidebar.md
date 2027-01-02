@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [Compatibility-Matrix](Compatibility-Matrix.md) — Compatibility matrix — Debian field ↔ SigmaOS equivalent
+- [Development-Plan](Development-Plan.md) — SigmaOS-state-of-components — Development Plan
 - [Packaging](Packaging.md) — Packaging — Debian-inspired QA & `.deb` publishing
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-state-of-components — Regression Matrix
 - [Reproducible-Builds](Reproducible-Builds.md) — Reproducible builds — SOURCE_DATE_EPOCH & deterministic output
