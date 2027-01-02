@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-state-of-components — fleet health report CLI.
 //!
 //!   sigmaos-state-of-components report --registry PATH
