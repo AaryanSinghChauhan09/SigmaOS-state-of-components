@@ -38,4 +38,4 @@ cargo test
 
 - [CONTRIBUTING.md](../CONTRIBUTING.md)
 - [SECURITY.md](../SECURITY.md)
-- [Security-and-Encryption](https://github.com/AaryanSinghChauhan09/SigmaOS.wiki/wiki/Security-and-Encryption)
+- [Security-and-Encryption](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki/Security-and-Encryption)
